@@ -44,6 +44,20 @@ updates:
       - dependency-name: System.Security.Cryptography.ProtectedData
         update-types: ["version-update:semver-major"]
 
+  # The .NET SDK in global.json, which nuget above does not look at. It brings the runtime the
+  # control ships with, and there are no security alerts for it: pinned to a feature band that had
+  # ended, it stood five security releases behind without a word. Dependabot compares the versions
+  # as plain semver, so the next band (10.0.3xx to 10.0.4xx) counts as a patch and is offered.
+  # Merging one asks for that SDK on every machine that builds (CONTRIBUTING.md). The major is the
+  # target framework's and is not offered, like the packages above.
+  - package-ecosystem: dotnet-sdk
+    directory: "/"
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: dotnet-sdk
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
