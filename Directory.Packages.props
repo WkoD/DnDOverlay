@@ -25,7 +25,7 @@
          referenced by exactly one project, DnDOverlay.Platform.Windows. The architecture test
          forbids this assembly in all five libraries by name: pairing is hub business, and a
          ProtectedData there would compile without a murmur (Part 4, Part 11). -->
-    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup Label="Imaging">
