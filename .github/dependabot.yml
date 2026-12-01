@@ -32,6 +32,17 @@ updates:
       # Dependabot would put us back in front of that decision every month.
       - dependency-name: WixToolset.Sdk
         versions: [">=6.0.0"]
+      # These three follow the target framework: their major is the .NET they were built for. One
+      # ahead of ours they ship mixed - measured with 11.0.0 on net10.0, the display brought seven
+      # libraries of its own, System.Text.Json 11 among them, while the control stayed on 10, so the
+      # two ends of the protocol ran on different versions of it. To be lifted with the move to the
+      # next target framework; minor and patch keep coming.
+      - dependency-name: Microsoft.Extensions.Hosting
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.Extensions.Logging.Abstractions
+        update-types: ["version-update:semver-major"]
+      - dependency-name: System.Security.Cryptography.ProtectedData
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
