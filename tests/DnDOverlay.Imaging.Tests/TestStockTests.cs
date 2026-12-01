@@ -24,7 +24,13 @@ public sealed class TestStockTests(TestDataFixture fixture)
         using var frames = new MagickImageCollection(Path.Combine(_assets.Directory, fileName));
 
         Assert.Equal(3, frames.Count);
-        Assert.Equal([10u, 20u, 30u], frames.Select(frame => frame.AnimationDelay));
+
+        // In milliseconds, not in the bare delay: the delay counts in ticks, and how many make a second
+        // is the reader's choice. Magick.NET 15.1.1 reports a WebP's 100 ms as 100 of 1000, where 15.0.0
+        // said 10 of 100 - the same time, and the same GIF out of it.
+        Assert.Equal(
+            [100.0, 200.0, 300.0],
+            frames.Select(frame => frame.AnimationDelay * 1000.0 / frame.AnimationTicksPerSecond));
     }
 
     /// <summary>

@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using DnDOverlay.Core;
 using DnDOverlay.TestData;
+using ImageMagick;
 
 namespace DnDOverlay.Imaging.Tests;
 
@@ -72,6 +73,12 @@ public sealed class FormatParcoursTests(TestDataFixture fixture)
 
         var probe = _codec.Probe(result.Bytes);
         Assert.Equal(3, probe.Frames);
+
+        using var frames = new MagickImageCollection(result.Bytes.ToArray());
+
+        Assert.Equal(
+            [100.0, 200.0, 300.0],
+            frames.Select(frame => frame.AnimationDelay * 1000.0 / frame.AnimationTicksPerSecond));
     }
 
     /// <summary>
